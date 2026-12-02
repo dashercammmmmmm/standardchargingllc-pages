@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Monthly Updates & Feedback — Standard Charging</title>
   <meta name="description" content="Get monthly Standard Charging updates, send kudos, report a charging issue, or suggest a future charging location in Oregon.">
-  <link rel="canonical" href="https://standardchargingllc.com/pages/updates.html">
+  <link rel="canonical" href="https://standardchargingllc.com/pages/updates">
   <meta property="og:title" content="Monthly Updates & Feedback — Standard Charging">
   <meta property="og:description" content="Get monthly Standard Charging updates, send kudos, report an issue, or suggest a future charging location.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://standardchargingllc.com/pages/updates.html">
+  <meta property="og:url" content="https://standardchargingllc.com/pages/updates">
   <meta property="og:image" content="https://standardchargingllc.com/assets/standard-charging-og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,17 +22,18 @@
   <style>
     .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}.button.secondary{background:#ecfdf5;color:#14532d;border:1px solid #bbf7d0}.option-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.25rem 0}.mini-card{background:white;border:1px solid var(--line);border-radius:22px;padding:1rem;box-shadow:0 10px 30px rgba(15,23,42,.04)}.mini-card strong{display:block;color:#14532d;margin-bottom:.35rem}.status-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:1rem 0}.status-strip div{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:.85rem}.consent-note{font-size:.92rem;color:var(--muted)}@media(max-width:860px){.option-grid,.status-strip{grid-template-columns:1fr}}
   </style>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://standardchargingllc.com/"},{"@type":"ListItem","position":2,"name":"Monthly Updates & Feedback","item":"https://standardchargingllc.com/pages/updates.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://standardchargingllc.com/"},{"@type":"ListItem","position":2,"name":"Monthly Updates & Feedback","item":"https://standardchargingllc.com/pages/updates"}]}</script>
 <link rel="stylesheet" href="../assets/cookie-consent.css"></head>
 <body>
-  <nav class="nav"><div class="shell nav-inner"><a class="brand" href="../index.html">Standard Charging</a><div class="menu"><button aria-label="Open menu" aria-expanded="false">☰ Menu</button><div class="menu-content">
-    <a href="../index.html">Home</a>
-    <a href="become-a-host.html">Hosts</a>
-    <a href="become-a-sponsor.html">Sponsors</a>
-    <a href="how-it-works.html">Learn</a>
-    <a href="support.html">Support</a>
-    <a href="updates.html">Updates</a>
-  </div></div></div></nav>
+  <nav class="nav"><div class="shell nav-inner"><a class="brand" href="../">Standard Charging</a><div class="menu"><button aria-label="Open menu" aria-expanded="false">☰ Menu</button><div class="menu-content">
+          <a href="/">Home</a>
+          <a href="/pages/become-a-host">Hosts</a>
+          <a href="/pages/become-a-sponsor">Sponsors</a>
+          <a href="/locations">Locations</a>
+          <a href="/pages/how-it-works">Learn</a>
+          <a href="/pages/support">Support</a>
+          <a href="/pages/updates">Updates</a>
+        </div></div></div></nav>
 
   <main class="shell">
     <section class="hero">
@@ -42,31 +43,26 @@
       <div class="hero-actions">
         <a class="button" href="#signup">Get monthly updates</a>
         <a class="button secondary" href="#kudos">Send kudos</a>
-        <a class="button secondary" href="support.html">Report a charging issue</a>
+        <a class="button secondary" href="support">Report a charging issue</a>
       </div>
     </section>
 
     <section class="card" id="signup">
-      <p class="eyebrow">Newsletter setup</p>
+      <p class="eyebrow">Newsletter</p>
       <h2>Get monthly Standard Charging updates</h2>
-      <p>We are preparing a monthly update list so public emails can include proper unsubscribe handling. Until the list is connected, this form records update interest and routes it to Standard Charging for manual follow-up.</p>
-      <div class="status-strip" aria-label="Newsletter setup status">
-        <div><strong>List status</strong><br>Setup in progress</div>
-        <div><strong>Public cadence</strong><br>Monthly updates</div>
-        <div><strong>Requirement</strong><br>Visible unsubscribe on every send</div>
-      </div>
-      <form class="stacked-form" novalidate data-email-form data-endpoint="https://formsubmit.co/ajax/cam@standardchargingllc.com" action="https://formsubmit.co/ajax/cam@standardchargingllc.com" method="POST" aria-describedby="newsletterMsg">
+      <p>Sign up for a short monthly note on new locations, sponsors, and community progress.</p>
+      <form class="stacked-form" novalidate data-email-form data-endpoint="https://formsubmit.co/ajax/support@standardchargingllc.com" action="https://formsubmit.co/ajax/support@standardchargingllc.com" method="POST" aria-describedby="newsletterMsg">
         <input type="hidden" name="_subject" value="Standard Charging - Newsletter Interest" />
         <input type="hidden" name="_captcha" value="false" /><input type="hidden" name="_blacklist" value="viagra, cialis, casino, crypto, bitcoin, seo service, backlinks, guest post, telegram, whatsapp, adult content, payday loan, forex" />
-        <input type="hidden" name="_template" value="table" /><label class="sr-only" aria-hidden="true">Leave this blank<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+        <input type="hidden" name="_template" value="table" /><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="grid">
           <label>Email<input required type="email" name="email" autocomplete="email" placeholder="you@example.com"></label>
           <label>Name, optional<input name="name" autocomplete="name" placeholder="Your name"></label>
         </div>
         <label>What are you interested in?<select name="interest_type"><option>Driver updates</option><option>Host/site updates</option><option>Sponsor updates</option><option>Community updates</option><option>Installer or partner updates</option><option>Other</option></select></label>
-        <label><input type="checkbox" name="consent" value="yes"> I want to receive Standard Charging updates. I understand future public newsletter emails should include an unsubscribe link.</label>
+        <label><input type="checkbox" name="consent" value="yes"> I want to receive Standard Charging updates. I can unsubscribe at any time.</label>
         <button class="button" type="submit">Request monthly updates</button>
-        <p class="consent-note" id="newsletterMsg">Standard Charging will not sell this list. Public newsletter sends should include a clear unsubscribe link before regular monthly emails begin.</p>
+        <p class="consent-note" id="newsletterMsg">We will never sell or share your email. Every update includes an unsubscribe link.</p>
       </form>
     </section>
 
@@ -74,10 +70,10 @@
       <p class="eyebrow">Community feedback</p>
       <h2>Send kudos</h2>
       <p>Had a good charging experience, helpful host interaction, or sponsor you want to thank? Send a short kudos note. Positive feedback helps sponsors and host sites understand what is working.</p>
-      <form class="stacked-form" novalidate data-email-form data-endpoint="https://formsubmit.co/ajax/cam@standardchargingllc.com" action="https://formsubmit.co/ajax/cam@standardchargingllc.com" method="POST" aria-describedby="kudosMsg">
+      <form class="stacked-form" novalidate data-email-form data-endpoint="https://formsubmit.co/ajax/support@standardchargingllc.com" action="https://formsubmit.co/ajax/support@standardchargingllc.com" method="POST" aria-describedby="kudosMsg">
         <input type="hidden" name="_subject" value="Standard Charging - Kudos" />
         <input type="hidden" name="_captcha" value="false" /><input type="hidden" name="_blacklist" value="viagra, cialis, casino, crypto, bitcoin, seo service, backlinks, guest post, telegram, whatsapp, adult content, payday loan, forex" />
-        <input type="hidden" name="_template" value="table" /><label class="sr-only" aria-hidden="true">Leave this blank<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label>
+        <input type="hidden" name="_template" value="table" /><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="grid">
           <label>Location or business name<input required name="site_name" autocomplete="organization" placeholder="Where did this happen?"></label>
           <label>City<input required name="city" autocomplete="address-level2" placeholder="City"></label>
@@ -98,31 +94,31 @@
       <p class="eyebrow">Other ways to help</p>
       <h2>Report, suggest, or partner</h2>
       <div class="option-grid">
-        <div class="mini-card"><strong>Report an issue</strong><p class="muted">Use the support form if a charger is unavailable, damaged, blocked, or confusing.</p><p><a class="button secondary" href="support.html">Report issue</a></p></div>
-        <div class="mini-card"><strong>Suggest a location</strong><p class="muted">Know a site where free sponsored charging would help drivers and local businesses?</p><p><a class="button secondary" href="become-a-host.html">Suggest host site</a></p></div>
-        <div class="mini-card"><strong>Sponsor charging</strong><p class="muted">Sponsors help fund free charging, support coordination, electricity, and monthly reporting.</p><p><a class="button secondary" href="become-a-sponsor.html">Sponsor interest</a></p></div>
+        <div class="mini-card"><strong>Report an issue</strong><p class="muted">Use the support form if a charger is unavailable, damaged, blocked, or confusing.</p><p><a class="button secondary" href="support">Report issue</a></p></div>
+        <div class="mini-card"><strong>Suggest a location</strong><p class="muted">Know a site where free sponsored charging would help drivers and local businesses?</p><p><a class="button secondary" href="become-a-host">Suggest host site</a></p></div>
+        <div class="mini-card"><strong>Sponsor charging</strong><p class="muted">Sponsors help fund free charging, support coordination, electricity, and monthly reporting.</p><p><a class="button secondary" href="become-a-sponsor">Sponsor interest</a></p></div>
       </div>
     </section>
 
     <section class="card" id="resource-directory">
       <p class="eyebrow">Resource directory</p>
       <h2>More Standard Charging pages</h2>
-      <p class="muted">These pages keep the site crawlable and give visitors a clear path into the host, sponsor, driver, and community information that may not fit in the main menu.</p>
+      <p class="muted">More on hosting, sponsoring, driving electric, and community impact.</p>
       <div class="option-grid">
-        <div class="mini-card"><strong>For Oregon businesses</strong><p><a href="ev-charging-for-businesses-oregon.html">EV charging for Oregon businesses</a></p><p><a href="albany-oregon-business-ev-charging.html">Albany business EV charging</a></p><p><a href="hotel-charging-stations-oregon.html">Hotel charging stations in Oregon</a></p></div>
-        <div class="mini-card"><strong>For hosts and sponsors</strong><p><a href="hosts-sponsors.html">Hosts and sponsors overview</a></p><p><a href="partnership-model.html">Partnership model</a></p><p><a href="sponsor-free-ev-charging-oregon.html">Sponsor free EV charging</a></p><p><a href="ev-charging-advertising-local-businesses.html">EV charging advertising</a></p><p><a href="sponsors.html">Sponsor information</a></p></div>
-        <div class="mini-card"><strong>For EV drivers and communities</strong><p><a href="ev-charging-101.html">EV Charging 101</a></p><p><a href="kw-vs-kwh.html">kW vs kWh</a></p><p><a href="charging-etiquette.html">Charging etiquette</a></p><p><a href="community-impact.html">Community impact</a></p><p><a href="roadmap.html">Roadmap</a></p></div>
+        <div class="mini-card"><strong>For Oregon businesses</strong><p><a href="ev-charging-for-businesses-oregon">EV charging for Oregon businesses</a></p><p><a href="albany-oregon-business-ev-charging">Albany business EV charging</a></p><p><a href="hotel-charging-stations-oregon">Hotel charging stations in Oregon</a></p></div>
+        <div class="mini-card"><strong>For hosts and sponsors</strong><p><a href="hosts-sponsors">Hosts and sponsors overview</a></p><p><a href="partnership-model">Partnership model</a></p><p><a href="sponsor-free-ev-charging-oregon">Sponsor free EV charging</a></p><p><a href="ev-charging-advertising-local-businesses">EV charging advertising</a></p><p><a href="sponsors">Sponsor information</a></p></div>
+        <div class="mini-card"><strong>For EV drivers and communities</strong><p><a href="ev-charging-101">EV Charging 101</a></p><p><a href="kw-vs-kwh">kW vs kWh</a></p><p><a href="charging-etiquette">Charging etiquette</a></p><p><a href="community-impact">Community impact</a></p><p><a href="roadmap">Roadmap</a></p></div>
       </div>
     </section>
   </main>
 
   <footer class="footer"><div class="shell"><nav class="footer-sitemap" aria-label="Footer navigation">
-    <a href="../index.html">Home</a>
-    <a href="become-a-host.html">Hosts</a>
-    <a href="become-a-sponsor.html">Sponsors</a>
-    <a href="how-it-works.html">Learn</a>
-    <a href="updates.html">Updates</a>
-    <a href="support.html">Support</a>
+    <a href="../">Home</a>
+    <a href="become-a-host">Hosts</a>
+    <a href="become-a-sponsor">Sponsors</a>
+    <a href="how-it-works">Learn</a>
+    <a href="updates">Updates</a>
+    <a href="support">Support</a>
   </nav><p>© Standard Charging LLC · Oregon. Standard Charging coordinates local charging opportunities, host/sponsor relationships, and project documentation. Electrical assessment, permitting, and installation are performed by licensed installation partners.</p></div></footer>
   <script src="../site-menu.js"></script>
   <script src="../site-forms.js"></script>

@@ -11,7 +11,7 @@
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    const email = window.STANDARD_CHARGING_CONFIG?.contactEmail || 'cam@standardchargingllc.com';
+    const email = window.STANDARD_CHARGING_CONFIG?.contactEmail || 'support@standardchargingllc.com';
     const subject = encodeURIComponent('Standard Charging Website Inquiry');
     const body = encodeURIComponent(
       `Name: ${data.get('name') || ''}\nEmail: ${data.get('email') || ''}\nCompany: ${data.get('company') || ''}\nRole: ${data.get('role') || ''}\n\nMessage:\n${data.get('message') || ''}`

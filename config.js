@@ -1,5 +1,5 @@
 window.STANDARD_CHARGING_CONFIG = {
-  contactEmail: 'cam@standardchargingllc.com',
+  contactEmail: 'support@standardchargingllc.com',
   paymentLinks: {},
   cookieConsent: {
     enabled: false,

@@ -1,6 +1,6 @@
 (function () {
-  const defaultEndpoint = 'https://formsubmit.co/ajax/cam@standardchargingllc.com';
-  const defaultEmail = 'cam@standardchargingllc.com';
+  const defaultEndpoint = 'https://formsubmit.co/ajax/support@standardchargingllc.com';
+  const defaultEmail = 'support@standardchargingllc.com';
 
   function statusFor(form) {
     const id = form.getAttribute('aria-describedby');

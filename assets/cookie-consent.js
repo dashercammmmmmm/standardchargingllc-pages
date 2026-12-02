@@ -27,7 +27,7 @@
   banner.setAttribute('aria-label', 'Cookie preferences');
   banner.innerHTML = [
     '<h2>Cookie preferences</h2>',
-    '<p>Standard Charging uses essential site storage only by default. If analytics or advertising tools are enabled later, they will stay off until you choose to allow them. Read our <a href="/privacy.html">privacy policy</a>.</p>',
+    '<p>Standard Charging uses essential site storage only by default. If analytics or advertising tools are enabled later, they will stay off until you choose to allow them. Read our <a href="/privacy">privacy policy</a>.</p>',
     '<div class="sc-cookie-actions">',
     '<button type="button" data-cookie-action="reject">Keep essential only</button>',
     '<button type="button" data-cookie-action="accept">Allow analytics</button>',
