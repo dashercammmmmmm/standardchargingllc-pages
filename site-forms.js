@@ -1,5 +1,5 @@
 (function () {
-  const defaultEndpoint = 'https://formsubmit.co/ajax/support@standardchargingllc.com';
+  const defaultEndpoint = 'https://script.google.com/macros/s/AKfycby2oNcPfH0755-mWMHkNaH4sJyKwKTC0tT1rVzUFfBYWP7WU8ZlKee9bWa1F9x4ozqhHg/exec';
   const defaultEmail = 'support@standardchargingllc.com';
 
   function statusFor(form) {
@@ -129,18 +129,22 @@
 
   async function submitForm(form) {
     const endpoint = form.dataset.endpoint || form.getAttribute('action') || defaultEndpoint;
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' }
+    const body = new URLSearchParams();
+    new FormData(form).forEach((value, key) => {
+      if (typeof value === 'string') body.append(key, value);
     });
-    if (!response.ok) {
-      let detail = '';
-      try {
-        const json = await response.json();
-        detail = json && json.message ? ` ${json.message}` : '';
-      } catch (_) {}
-      throw new Error(`Form delivery failed.${detail}`);
+    body.append('_page', window.location.href);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    let json = null;
+    try {
+      const response = await fetch(endpoint, { method: 'POST', body, signal: controller.signal });
+      json = await response.json();
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!json || json.ok !== true) {
+      throw new Error(`Form delivery failed. ${json && json.error ? json.error : ''}`);
     }
   }
 
