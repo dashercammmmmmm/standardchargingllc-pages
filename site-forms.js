@@ -127,13 +127,55 @@
     } catch (_) {}
   }
 
+  // One-time ticket from the form handler. Proves the message came from a
+  // real visit to this page; direct bot posts without one are discarded.
+  const TICKET_MIN_MS = 3100;
+  const TICKET_MAX_MS = 2 * 60 * 60 * 1000;
+
+  function endpointFor(form) {
+    return form.dataset.endpoint || form.getAttribute('action') || defaultEndpoint;
+  }
+
+  async function fetchTicket(form) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const url = `${endpointFor(form)}?action=token`;
+      const response = await fetch(url, { method: 'GET', signal: controller.signal });
+      const json = await response.json();
+      if (!json || json.ok !== true) throw new Error('ticket refused');
+      // An older handler answers without a ticket; send without one.
+      form._ticket = { value: json.token || '', at: Date.now() };
+    } finally {
+      clearTimeout(timer);
+    }
+    return form._ticket;
+  }
+
+  async function readyTicket(form) {
+    let ticket = form._ticket;
+    if (!ticket || Date.now() - ticket.at > TICKET_MAX_MS) {
+      ticket = await (form._ticketPromise = fetchTicket(form));
+    }
+    const wait = TICKET_MIN_MS - (Date.now() - ticket.at);
+    if (ticket.value && wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+    return ticket.value;
+  }
+
+  function prefetchTicket(form) {
+    form._ticketPromise = fetchTicket(form).catch(() => { form._ticket = null; });
+  }
+
   async function submitForm(form) {
-    const endpoint = form.dataset.endpoint || form.getAttribute('action') || defaultEndpoint;
+    const endpoint = endpointFor(form);
+    if (form._ticketPromise) await form._ticketPromise.catch(() => {});
+    const ticket = await readyTicket(form);
     const body = new URLSearchParams();
     new FormData(form).forEach((value, key) => {
       if (typeof value === 'string') body.append(key, value);
     });
     body.append('_page', window.location.href);
+    if (ticket) body.append('_t', ticket);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     let json = null;
@@ -143,6 +185,8 @@
     } finally {
       clearTimeout(timer);
     }
+    form._ticket = null;           // tickets are single-use
+    prefetchTicket(form);
     if (!json || json.ok !== true) {
       throw new Error(`Form delivery failed. ${json && json.error ? json.error : ''}`);
     }
@@ -154,6 +198,7 @@
       form.dataset.emailFormBound = 'true';
       form.dataset.formActivatedAt = String(Date.now());
       form.noValidate = true;
+      prefetchTicket(form);
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         if (!passesBotCheck(form)) return;
