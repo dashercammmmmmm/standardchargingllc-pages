@@ -15,3 +15,6 @@ body.site-menu-open::before{content:"";position:fixed;inset:0;background:rgba(15
 .stacked-form{display:grid;gap:1rem}.stacked-form label{display:grid;gap:.45rem;font-weight:800}.stacked-form input,.stacked-form textarea,.stacked-form select{width:100%;border:1px solid var(--line);border-radius:16px;padding:.85rem 1rem;font:inherit;background:#fff;color:var(--ink)}.stacked-form input:focus,.stacked-form textarea:focus,.stacked-form select:focus{outline:3px solid rgba(22,163,74,.18);border-color:var(--green)}
 /* Support page safety notice. */
 .safety-alert{border-left-color:#dc2626;background:#fff7ed;margin:-.35rem 0 1.5rem;box-shadow:0 12px 32px rgba(154,52,18,.08)}.safety-alert .eyebrow{color:#dc2626;margin:0 0 .35rem}.safety-alert h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-variation-settings:"opsz" 144;font-size:clamp(1.35rem,3vw,2.1rem);margin:0 0 .55rem;color:#7f1d1d}.safety-alert p:last-child{margin:0;color:#431407;font-weight:650}
+
+/* Related guides links. */
+.related{margin:1.5rem 0}.related ul{margin:0}.related li{margin:.35rem 0}.related a{color:#15803d;font-weight:600}
